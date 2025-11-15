@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Tembea – Explore the Beauty of Nature</title>
+  <link rel="stylesheet" href="static/bootstrap/css/bootstrap.min.css">
+  <style>
+    /* Nature & Adventure Color Palette */
+    :root {
+      --nature-green: #2e7d32;
+      --earth-brown: #8d6e63;
+      --sand-beige: #f5f5dc;
+      --sky-blue: #0288d1;
+      --white: #ffffff;
+    }
+
+    /* Navbar */
+    .navbar {
+      background-color: var(--sand-beige) !important;
+      border-bottom: 3px solid var(--nature-green);
+      padding: 1rem 2rem;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    }
+    .navbar-brand {
+      color: var(--nature-green) !important;
+      font-size: 1.8rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+    .nav-link {
+      color: var(--earth-brown) !important;
+      font-weight: 600;
+      margin: 0 0.5rem;
+      position: relative;
+      padding: 0.5rem 0;
+    }
+    .nav-link::after {
+      content: '';
+      display: block;
+      height: 2px;
+      background: var(--sky-blue);
+      width: 0;
+      transition: width 0.3s;
+      position: absolute;
+      bottom: 0;
+      left: 0;
+    }
+    .nav-link:hover::after {
+      width: 100%;
+    }
+    .nav-link:hover {
+      color: var(--sky-blue) !important;
+    }
+    .navbar-toggler {
+      border: none;
+      outline: none;
+    }
+    .navbar-toggler-icon {
+      background-image: url("data:image/svg+xml;charset=utf8,%3Csvg viewBox='0 0 30 30' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath stroke='%2300288d1' stroke-width='2' stroke-linecap='round' stroke-miterlimit='10' d='M4 7h22M4 15h22M4 23h22'/ %3E%3C/svg%3E");
+    }
+
+    /* Hero Section */
+    .hero {
+      background: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), url('assets/images/hero-nature.jpg');
+      background-size: cover;
+      background-position: center;
+      padding: 140px 0;
+      color: var(--white);
+      text-align: center;
+    }
+
+    /* Buttons */
+    .btn-primary {
+      background-color: var(--nature-green);
+      border-color: var(--nature-green);
+      transition: 0.3s;
+    }
+    .btn-primary:hover {
+      background-color: var(--earth-brown);
+      border-color: var(--earth-brown);
+    }
+    .btn-outline-light:hover {
+      background-color: var(--sky-blue);
+      color: var(--white);
+    }
+
+    /* Section Titles */
+    h2 {
+      color: var(--nature-green);
+      margin-bottom: 2rem;
+    }
+
+    /* Destination Cards */
+    .destination-card {
+      border-top: 4px solid var(--nature-green);
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+    .destination-card:hover {
+      border-top: 4px solid var(--earth-brown);
+      transform: translateY(-8px);
+      box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+    }
+    .destination-card img {
+      height: 220px;
+      object-fit: cover;
+    }
+
+    /* Packages Cards */
+    #packages .card {
+      border-top: 4px solid var(--earth-brown);
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+    #packages .card:hover {
+      border-top: 4px solid var(--sky-blue);
+      transform: scale(1.05);
+      box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+    }
+
+    /* Footer */
+    footer {
+      background-color: var(--earth-brown);
+      color: var(--white);
+      border-top: 4px solid var(--nature-green);
+      text-align: center;
+      padding: 1.5rem 0;
+    }
+  </style>
+</head>
+<body>
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-light fixed-top">
+    <div class="container">
+      <a class="navbar-brand" href="#">Tembea KENYA</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navMenu">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link active" href="#home">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="#destinations">Destinations</a></li>
+          <li class="nav-item"><a class="nav-link" href="#packages">Packages</a></li>
+          <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section id="home" class="hero d-flex align-items-center">
+    <div class="container">
+      <h1 class="display-3 fw-bold">Discover the Beauty of Nature</h1>
+      <p class="lead mb-4">From lush forests to serene beaches, adventure awaits.</p>
+      <a href="#destinations" class="btn btn-primary btn-lg me-2">Explore Destinations</a>
+      <a href="#packages" class="btn btn-outline-light btn-lg">Tour Packages</a>
+    </div>
+  </section>
+
+  <!-- Destinations Section -->
+  <section id="destinations" class="py-5">
+    <div class="container text-center">
+      <h2 class="fw-bold">Top Destinations</h2>
+      <div class="row g-4">
+        <div class="col-md-4">
+          <div class="card destination-card shadow-sm">
+            <img src="static/images/mara.jpeg" class="card-img-top" alt="Forest" />
+            <div class="card-body">
+              <h5 class="card-title fw-bold">Maasai Mara</h5>
+              <p>In the wild, every moment is a new adventure waiting to unfold.” “The call of the wild is impossible to resist.Leave only footprints,.</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="card destination-card shadow-sm">
+            <img src="static/images/diani.jpeg" class="card-img-top" alt="Beach" />
+            <div class="card-body">
+              <h5 class="card-title fw-bold">Seaside Escape</h5>
+              <p>Relax on sunny beaches with clear turquoise waters.</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="card destination-card shadow-sm">
+            <img src="static/images/mrima.jpeg" class="card-img-top" alt="Mountain" />
+            <div class="card-body">
+              <h5 class="card-title fw-bold">Mountain Adventure</h5>
+              <p>Climb majestic mountains and explore breathtaking scenery.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Packages Section -->
+  <section id="packages" class="py-5 bg-light">
+    <div class="container text-center">
+      <h2 class="fw-bold">Tour Packages</h2>
+      <div class="row g-4">
+        <div class="col-md-4">
+          <div class="card p-4 shadow-sm">
+            <h4 class="fw-bold">Forest Escape</h4>
+            <p class="display-6 fw-bold">$450</p>
+            <p>3 days of guided forest tours and camping.</p>
+            <button class="btn btn-primary w-100">Book Now</button>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="card p-4 shadow-sm border-primary border-2">
+            <h4 class="fw-bold text-primary">Beach Getaway</h4>
+            <p class="display-6 fw-bold text-primary">$380</p>
+            <p>4 days of beach activities with accommodation.</p>
+            <button class="btn btn-primary w-100">Book Now</button>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="card p-4 shadow-sm">
+            <h4 class="fw-bold">Mountain Trek</h4>
+            <p class="display-6 fw-bold">$520</p>
+            <p>Guided mountain expedition with breathtaking views.</p>
+            <button class="btn btn-primary w-100">Book Now</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact" class="py-5">
+    <div class="container text-center">
+      <h2 class="fw-bold mb-4">Contact Us</h2>
+      <form class="mx-auto" style="max-width: 500px;">
+        <div class="mb-3">
+          <label class="form-label">Name</label>
+          <input type="text" class="form-control" placeholder="Enter your name" />
+        </div>
+        <div class="mb-3">
+          <label class="form-label">Email</label>
+          <input type="email" class="form-control" placeholder="Enter your email" />
+        </div>
+        <div class="mb-3">
+          <label class="form-label">Message</label>
+          <textarea class="form-control" rows="4" placeholder="Write your message..."></textarea>
+        </div>
+        <button class="btn btn-primary w-100">Send Message</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p class="m-0">&copy; 2025 Tembea. Explore More. Live More.</p>
+  </footer>
+
+  <script src="static/bootstrap/js/bootstrap.bundle.js"></script>
+</body>
+</html>
